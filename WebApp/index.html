@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Markdown → Facebook Plain Text</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">M<span>→</span>T</div>
+        <div class="brand-copy">
+          <h1>Markdown → Plain Text</h1>
+          <p>LLM ထုတ်တဲ့ markdown ကို Facebook မှာ တိုက်ရိုက် မျှဝေလို့ရအောင် ပြောင်းပေးမယ်</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a id="supportLink" class="support-link" href="https://donate-win.netlify.app/" title="Ko Win Htike ကို ကော်ဖီတိုက်ရန်">Ko Win Htike ကို ကော်ဖီတိုက်ရန်</a>
+        <button id="themeToggle" class="icon-btn" type="button" title="အရောင် ပြောင်းရန်" aria-label="Change color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="options" aria-label="Conversion options">
+      <div class="options-head">
+        <span class="options-title">ရွေးချယ်စရာများ <span class="hint">· default တွေက Facebook အတွက် အဆင်ပြေပါတယ်</span></span>
+        <label class="live-switch">
+          <input type="checkbox" id="liveToggle" checked />
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+          <span>Live convert</span>
+        </label>
+      </div>
+      <div class="option-grid">
+        <label class="check"><input type="checkbox" data-opt="images" checked /><span>Image syntax ဖြုတ်<small>![alt](url) → alt</small></span></label>
+        <label class="check"><input type="checkbox" data-opt="lists" checked /><span>List marker ပြောင်း<small>- / * / + → •</small></span></label>
+        <label class="check"><input type="checkbox" data-opt="code" checked /><span>Code fence ဖြုတ်<small>``` → အထဲက စာပဲ ကျန်</small></span></label>
+        <label class="check"><input type="checkbox" data-opt="tables" checked /><span>Table pipe ဖြုတ်<small>| a | b | → a · b</small></span></label>
+        <label class="check"><input type="checkbox" data-opt="collapse" checked /><span>Extra blank line လျှော့<small>\n\n\n → \n\n</small></span></label>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button id="pasteBtn" class="btn" type="button" title="Clipboard ကနေ ကူးထည့်ရန်">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="4" width="8" height="4" rx="1"/><path d="M16 6h2a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2"/></svg>
+        Paste
+      </button>
+      <button id="fileBtn" class="btn" type="button" title=".md / .txt ဖိုင်ဖွင့်ရန်">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>
+        Open .md
+      </button>
+      <input type="file" id="fileInput" accept=".md,.txt,text/markdown,text/plain" hidden />
+      <button id="sampleBtn" class="btn" type="button" title="ဥပမာ စာသား ထည့်ရန်">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.3L18 9l-4.3 1.7L12 15l-1.7-4.3L6 9l4.3-1.7z"/><path d="M19 15l.7 1.8L21.5 17.5l-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg>
+        Sample
+      </button>
+      <button id="clearBtn" class="btn danger" type="button" title="အကုန် ဖျက်ရန်">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13"/></svg>
+        Clear
+      </button>
+      <span class="actions-spacer"></span>
+      <span class="shortcut">⌘ / Ctrl + Enter → Convert</span>
+    </div>
+
+    <main class="workspace">
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title"><span class="dot dot-in"></span><label for="inputText">Markdown Input</label></div>
+          <span class="panel-meta" id="inputMeta">0 chars</span>
+        </div>
+        <textarea id="inputText" spellcheck="false" placeholder="Gemini / ChatGPT က ပေးလိုက်တဲ့ markdown ကို ဒီနေရာမှာ paste လုပ်ပါ…"></textarea>
+        <div class="panel-foot"><span>.md / .txt ဖိုင်ကို ဒီ panel ပေါ်ကို ဆွဲချလို့လည်း ရပါတယ်</span></div>
+      </section>
+
+      <div class="convert-col">
+        <button id="convertBtn" class="convert-btn" type="button" title="Convert (⌘/Ctrl + Enter)" aria-label="Convert markdown to plain text">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m-5-5 5 5-5 5"/></svg>
+          <span>Convert</span>
+        </button>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title"><span class="dot dot-out"></span><label for="outputText">Plain Text Output</label></div>
+          <span class="panel-meta" id="outputMeta">0 chars · 0 words</span>
+        </div>
+        <textarea id="outputText" readonly spellcheck="false" placeholder="ပြောင်းလဲထားတဲ့ plain text ဒီမှာ ပေါ်လာပါမယ်…"></textarea>
+        <div class="panel-foot output-foot">
+          <button id="downloadBtn" class="btn small" type="button" title=".txt အနေနဲ့ သိမ်းရန်">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            .txt
+          </button>
+          <button id="copyBtn" class="btn primary" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+            Copy to Facebook
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
